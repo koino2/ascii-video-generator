@@ -187,4 +187,17 @@ public class ImageConverter {
         g.drawImage(image, 0, 0, x, y, null);
         return convertImageToASCII(rescaledImage);
     }
+
+    public static BufferedImage resizeImageFont(BufferedImage image){
+        Graphics orgGraphics = image.createGraphics();
+        FontMetrics fm = orgGraphics.getFontMetrics(font);
+        int fontX = fm.stringWidth(" ");
+        int fontY = fm.getHeight();
+        float fontRatio = (float) fontY / fontX;
+        int x = image.getWidth();
+        int y = (int) (image.getHeight() / fontRatio);
+        BufferedImage output = new BufferedImage(x, y, BufferedImage.TYPE_INT_ARGB);
+        output.createGraphics().drawImage(image, 0, 0, x, y, null);
+        return output;
+    }
 }
