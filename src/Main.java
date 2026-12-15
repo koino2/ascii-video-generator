@@ -10,7 +10,7 @@ public class Main {
         String text;
         File path = new File("assets/test/testImage.jpg");
         BufferedImage img;
-        int reduction = 50;
+        int reduction = 25;
         try {
             img = ImageConverter.resizeImageFont(ImageIO.read(path));
         } catch (IOException e) {

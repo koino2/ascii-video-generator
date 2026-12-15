@@ -56,6 +56,8 @@ public class ImageConverter {
                     BufferedImage characterImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
                     Graphics characterGraphics = characterImage.createGraphics();
 
+                    characterGraphics.drawString(String.valueOf(character), 0, characterImage.getHeight());
+
                     int[][] characterImagePixels = new int[characterImage.getHeight()][characterImage.getWidth()];
                     int[] characterImageData = ((DataBufferInt) characterImage.getRaster().getDataBuffer()).getData();
                     for (int copyY = 0; copyY < characterImage.getHeight(); copyY++) {
@@ -65,8 +67,6 @@ public class ImageConverter {
                     }
 
                     int baseRGB = characterImagePixels[0][0];
-
-                    characterGraphics.drawString(String.valueOf(character), 0, characterImage.getHeight());
 
                     List<Integer> bgColors = new ArrayList<>();
                     List<Integer> fgColors = new ArrayList<>();
@@ -127,6 +127,7 @@ public class ImageConverter {
                 );
 
                 //System.out.println("BG: "+bestBG.getRGB()+", FG: "+bestBG.getRGB()+", Char: "+bestCharacter);
+                //System.out.println(bestFG.getRed());
                 output[y][x] = ColorLib.get24bitColorBackgroundString(bestBG) + ColorLib.get24bitColorForegroundString(bestFG) + bestCharacter;
             }
         }
