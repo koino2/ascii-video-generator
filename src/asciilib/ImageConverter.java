@@ -198,6 +198,8 @@ public class ImageConverter {
         int y = (int) (image.getHeight() / fontRatio);
         BufferedImage output = new BufferedImage(x, y, BufferedImage.TYPE_INT_ARGB);
         output.createGraphics().drawImage(image, 0, 0, x, y, null);
+
+        System.out.println("Original size was X: "+image.getWidth()+" Y: "+image.getHeight()+", new size is X: "+x+" Y: "+y);
         return output;
     }
 }

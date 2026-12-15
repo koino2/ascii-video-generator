@@ -10,17 +10,17 @@ public class Main {
         String text;
         File path = new File("assets/test/testImage.jpg");
         BufferedImage img;
-        int reduction = 1000;
+        int reduction = 50;
         try {
-            img = ImageIO.read(path);
+            img = ImageConverter.resizeImageFont(ImageIO.read(path));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
         if (img != null){
             int newX = img.getWidth() / reduction;
             int newY = img.getHeight() / reduction;
-            text = ImageConverter.convertImageToRawAsciiMod(ImageConverter.resizeImageFont(img), newX, newY);
-            ImageIO.write(ImageConverter.resizeImageFont(img), "png", new File("assets/test/output.png"));
+
+            text = ImageConverter.convertImageToRawAsciiMod(img, newX, newY);
             System.out.println(text);
         }
     }
