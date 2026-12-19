@@ -172,8 +172,11 @@ public class ImageConverter {
             }
             output.append(ColorLib.ansiReset);
             output.append("\n");
-            System.out.println("\rRendering "+y/height+"% done");
+            float percent  = (float) y / pixels.length;
+            System.out.printf("\rRendering %.2f percent done", percent*100);
         }
+        System.out.print("\rRendering finished");
+        System.out.println();
         return output.toString();
     }
 
@@ -212,5 +215,11 @@ public class ImageConverter {
             finalOutput[i] = validCharacterList.get(i);
         }
         return finalOutput;
+    }
+
+    public static BufferedImage resizeImage(BufferedImage img, float scale){
+        BufferedImage result = new BufferedImage((int) (img.getWidth()*scale), (int) (img.getWidth()*scale), BufferedImage.TYPE_INT_ARGB);
+        result.createGraphics().drawImage(img, 0, 0, result.getWidth(), result.getHeight(), null);
+        return result;
     }
 }

@@ -7,6 +7,7 @@ import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) throws IOException {
+        System.out.println("Loading image...");
         String text;
         File path = new File("assets/test/testImage.jpg");
         BufferedImage img;
@@ -17,10 +18,11 @@ public class Main {
             throw new RuntimeException(e);
         }
         if (img != null){
+            System.out.println("Loaded image");
             int newX = img.getWidth() / reduction;
             int newY = img.getHeight() / reduction;
 
-            text = ImageConverter.convertImageToRawASCIIHalfPixel(img);
+            text = ImageConverter.convertImageToRawASCIIHalfPixel(ImageConverter.resizeImage(img, (float)1/50));
             System.out.println(text);
         }
     }
