@@ -142,50 +142,39 @@ public class ImageConverter {
         return finalOutput.toString();
     }
 
-    public static String convertImageToRawASCII(BufferedImage image){
-        int[] rawPixels = ((DataBufferInt)(image.getRaster().getDataBuffer())).getData();
-        int[][] pixels = new int[image.getHeight()][image.getWidth()];
-        for (int i = 0; i < rawPixels.length; i++) {
-            pixels[Math.floorDiv(i, image.getWidth())][i % image.getWidth()] = rawPixels[i];
-        }
+    public static String convertImageToRawASCIIHalfPixel(BufferedImage rawimage){
+        BufferedImage image = new BufferedImage(rawimage.getWidth(), rawimage.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        image.createGraphics().drawImage(rawimage, 0, 0, image.getWidth(), image.getHeight(), null);
 
-        StringBuilder output = new StringBuilder();
+        int width = image.getWidth();
+        int height = image.getHeight();
+
+        int[] rawData = ((DataBufferInt)(image.getRaster().getDataBuffer())).getData();
+        int[][] pixels = new int[height][width];
         for (int y = 0; y < pixels.length; y++) {
             for (int x = 0; x < pixels[y].length; x++) {
-                output.append(ColorLib.get24bitColorBackgroundString(new Color(pixels[y][x])));
-                output.append(" ");
+                pixels[y][x] = rawData[y*width+x];
+            }
+        }
+        StringBuilder output = new StringBuilder();
+        System.out.println("");
+        for (int y = 0; y < pixels.length-1; y+=2) {
+            for (int x = 0; x < pixels[y].length; x++) {
+                int fr = (pixels[y][x] >> 16) & 0xff;
+                int fg = (pixels[y][x] >> 8) & 0xff;
+                int fb = pixels[y][x] & 0xff;
+                int br = (pixels[y+1][x] >> 16) & 0xff;
+                int bg = (pixels[y+1][x] >> 8) & 0xff;
+                int bb = pixels[y+1][x] & 0xff;
+                output.append(ColorLib.get24bitColorForegroundString(new Color(fr, fg, fb)));
+                output.append(ColorLib.get24bitColorBackgroundString(new Color(br, bg, bb)));
+                output.append("▀");
             }
             output.append(ColorLib.ansiReset);
             output.append("\n");
+            System.out.println("\rRendering "+y/height+"% done");
         }
-        output.append(ColorLib.ansiReset);
-
         return output.toString();
-    }
-
-    public static String convertImageToASCII(BufferedImage image){
-        Graphics orgGraphics = image.createGraphics();
-        FontMetrics fm = orgGraphics.getFontMetrics(font);
-        int fontX = fm.stringWidth(" ");
-        int fontY = fm.getHeight();
-        float fontRatio = (float) fontY / fontX;
-        int x = image.getWidth();
-        int y = (int) (image.getHeight() / fontRatio);
-        System.out.println("fontX: "+fontX);
-        System.out.println("fontY: "+fontY);
-        System.out.println("X: "+x);
-        System.out.println("Y: "+y);
-        BufferedImage rescaledImage = new BufferedImage(x, y, BufferedImage.TYPE_INT_ARGB);
-        Graphics g = rescaledImage.createGraphics();
-        g.drawImage(image, 0, 0, x, y, null);
-        return convertImageToRawASCII(rescaledImage);
-    }
-
-    public static String convertImageToASCII(BufferedImage image, int x, int y){
-        BufferedImage rescaledImage = new BufferedImage(x, y, BufferedImage.TYPE_INT_ARGB);
-        Graphics g = rescaledImage.createGraphics();
-        g.drawImage(image, 0, 0, x, y, null);
-        return convertImageToASCII(rescaledImage);
     }
 
     public static BufferedImage resizeImageFont(BufferedImage image){

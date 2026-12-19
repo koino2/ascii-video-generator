@@ -12,7 +12,7 @@ public class Main {
         BufferedImage img;
         int reduction = 50;
         try {
-            img = ImageConverter.resizeImageFont(ImageIO.read(path));
+            img = ImageIO.read(path);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -20,7 +20,7 @@ public class Main {
             int newX = img.getWidth() / reduction;
             int newY = img.getHeight() / reduction;
 
-            text = ImageConverter.convertImageToRawAsciiMod(img, newX, newY);
+            text = ImageConverter.convertImageToRawASCIIHalfPixel(img);
             System.out.println(text);
         }
     }
