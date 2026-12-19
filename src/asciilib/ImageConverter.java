@@ -3,14 +3,15 @@ package asciilib;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class ImageConverter {
 
-    public static char[] validCharacters = new char[]{
-            'a', 'b', 'c', '#', ' ', '.', '*', '[', ']', '~', '_', '-', '|', '/', 'O' // todo some testing characters, should be replaced
-    };
+    public static char[] validCharacters = getValidCharacters(new File("assets/validCharacters.txt"));
 
     public static BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
     public static Graphics tempGraphics = tempImage.createGraphics();
@@ -122,9 +123,7 @@ public class ImageConverter {
                     }
                 }
 
-                if (x == 0) System.out.println(
-                        yPercent*100
-                );
+                if (x == 0) System.out.println(String.format("Rendering %.2f percent completed", yPercent*100));
 
                 //System.out.println("BG: "+bestBG.getRGB()+", FG: "+bestBG.getRGB()+", Char: "+bestCharacter);
                 //System.out.println(bestFG.getRed());
@@ -202,5 +201,27 @@ public class ImageConverter {
 
         System.out.println("Original size was X: "+image.getWidth()+" Y: "+image.getHeight()+", new size is X: "+x+" Y: "+y);
         return output;
+    }
+
+    public static char[] getValidCharacters(File file){
+        List<Character> validCharacterList = new ArrayList<>();
+        Scanner scanner = null;
+        try {
+            scanner = new Scanner(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+        while(scanner.hasNext()){
+            char[] chars = scanner.next().toCharArray();
+            for (int i = 0; i < chars.length; i++) {
+                validCharacterList.add(chars[i]);
+            }
+        }
+
+        char[] finalOutput = new char[validCharacterList.size()];
+        for (int i = 0; i < finalOutput.length; i++) {
+            finalOutput[i] = validCharacterList.get(i);
+        }
+        return finalOutput;
     }
 }

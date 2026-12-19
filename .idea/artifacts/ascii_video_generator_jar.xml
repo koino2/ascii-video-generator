@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="ascii-video-generator:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/ascii_video_generator_jar</output-path>
+    <root id="archive" name="ascii-video-generator.jar">
+      <element id="module-output" name="ascii-video-generator" />
+    </root>
+  </artifact>
+</component>
