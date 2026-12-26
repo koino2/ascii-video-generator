@@ -123,7 +123,7 @@ public class ImageConverter {
                     }
                 }
 
-                if (x == 0) System.out.println(String.format("Rendering %.2f percent completed", yPercent*100));
+                if (x == 0) System.out.printf("\rRendering %.2f percent done", yPercent*100);
 
                 //System.out.println("BG: "+bestBG.getRGB()+", FG: "+bestBG.getRGB()+", Char: "+bestCharacter);
                 //System.out.println(bestFG.getRed());
@@ -219,6 +219,12 @@ public class ImageConverter {
 
     public static BufferedImage resizeImage(BufferedImage img, float scale){
         BufferedImage result = new BufferedImage((int) (img.getWidth()*scale), (int) (img.getWidth()*scale), BufferedImage.TYPE_INT_ARGB);
+        result.createGraphics().drawImage(img, 0, 0, result.getWidth(), result.getHeight(), null);
+        return result;
+    }
+
+    public static BufferedImage resizeImage(BufferedImage img, float scaleX, float scaleY){
+        BufferedImage result = new BufferedImage((int) (img.getWidth()*scaleX), (int) (img.getWidth()*scaleY), BufferedImage.TYPE_INT_ARGB);
         result.createGraphics().drawImage(img, 0, 0, result.getWidth(), result.getHeight(), null);
         return result;
     }
