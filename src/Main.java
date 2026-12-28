@@ -37,9 +37,6 @@ public class Main {
             Failed to generate text
             """;
     public static void main(String[] args) throws IOException {
-        for (int i = 0; i < args.length; i++) {
-            System.out.println("Argument 1: "+args[i]);
-        }
 
         if (args.length >= 1 && Objects.equals(args[0], "validc")){
             System.out.println(Arrays.toString(ImageConverter.validCharacters));

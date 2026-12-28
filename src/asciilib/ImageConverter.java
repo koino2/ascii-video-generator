@@ -127,6 +127,7 @@ public class ImageConverter {
 
                 //System.out.println("BG: "+bestBG.getRGB()+", FG: "+bestBG.getRGB()+", Char: "+bestCharacter);
                 //System.out.println(bestFG.getRed());
+                System.out.println(bestFG.getRed() + " " + bestFG.getGreen() + " " + bestFG.getBlue());
                 output[y][x] = ColorLib.get24bitColorBackgroundString(bestBG) + ColorLib.get24bitColorForegroundString(bestFG) + bestCharacter;
             }
         }
@@ -139,7 +140,8 @@ public class ImageConverter {
             finalOutput.append(ColorLib.ansiReset);
             finalOutput.append("\n");
         }
-        System.out.println("\rRendering finished");
+        System.out.print("\r\u001B[2KRendering finished");
+        System.out.flush();
         return finalOutput.toString();
     }
 
@@ -176,7 +178,8 @@ public class ImageConverter {
             float percent  = (float) y / pixels.length;
             System.out.printf("\rRendering %.2f percent done", percent*100);
         }
-        System.out.println("\rRendering finished");
+        System.out.print("\r\u001B[2KRendering finished");
+        System.out.flush();
         return output.toString();
     }
 

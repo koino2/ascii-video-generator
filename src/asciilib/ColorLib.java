@@ -17,5 +17,7 @@ public class ColorLib {
         String output = "\u001b[48;2;"+r+";"+g+";"+b+"m";
         return output.substring(0);
     }
-    public static final String ansiReset = "\u001b[0m";
+    //public static final String ansiReset = "\u001b[0m";
+    //public static final String ansiReset ="\u001B[39m\u001B[49m";
+    public static final String ansiReset = get24bitColorBackgroundString(Color.BLACK) + get24bitColorForegroundString(Color.BLACK);
 }
