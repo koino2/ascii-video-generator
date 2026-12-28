@@ -139,6 +139,7 @@ public class ImageConverter {
             finalOutput.append(ColorLib.ansiReset);
             finalOutput.append("\n");
         }
+        System.out.println("\rRendering finished");
         return finalOutput.toString();
     }
 
@@ -175,8 +176,7 @@ public class ImageConverter {
             float percent  = (float) y / pixels.length;
             System.out.printf("\rRendering %.2f percent done", percent*100);
         }
-        System.out.print("\rRendering finished");
-        System.out.println();
+        System.out.println("\rRendering finished");
         return output.toString();
     }
 
@@ -203,8 +203,8 @@ public class ImageConverter {
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
-        while(scanner.hasNext()){
-            char[] chars = scanner.next().toCharArray();
+        while(scanner.hasNextLine()){
+            char[] chars = scanner.nextLine().toCharArray();
             for (int i = 0; i < chars.length; i++) {
                 validCharacterList.add(chars[i]);
             }
