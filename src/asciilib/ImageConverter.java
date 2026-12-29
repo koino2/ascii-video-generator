@@ -74,9 +74,9 @@ public class ImageConverter {
 
                     for (int imgY = 0; imgY < characterImage.getHeight(); imgY++) {
                         for (int imgX = 0; imgX < characterImage.getWidth(); imgX++) {
-                            int rgb = characterImagePixels[imgY][imgX];
-                            if (rgb != baseRGB){
-                                fgColors.add(rgb);
+                            if (characterImagePixels[imgY][imgX] != baseRGB){
+                                fgColors.add(subImagePixels[imgY][imgX]);
+                                //System.out.println("new fg colour's red:"+new Color(subImagePixels[imgY][imgX]).getRed());
                             }
                             else {
                                 bgColors.add(subImagePixels[imgY][imgX]);
@@ -108,6 +108,9 @@ public class ImageConverter {
                     Color avgBG = new Color(bgR, bgG, bgB);
                     Color avgFG = new Color(fgR, fgG, fgB);
 
+                    //System.out.println("fgrsum: "+fgRSum + " fgColours size: "+fgColors.size());
+                    //System.out.println("bgrsum: "+bgRSum + " bgColours size: "+bgColors.size());
+
                     characterGraphics.setColor(avgBG);
                     characterGraphics.fillRect(0, 0, characterImage.getWidth(), characterImage.getHeight());
                     characterGraphics.setColor(avgFG);
@@ -127,7 +130,7 @@ public class ImageConverter {
 
                 //System.out.println("BG: "+bestBG.getRGB()+", FG: "+bestBG.getRGB()+", Char: "+bestCharacter);
                 //System.out.println(bestFG.getRed());
-                System.out.println(bestFG.getRed() + " " + bestFG.getGreen() + " " + bestFG.getBlue());
+                //System.out.println(bestFG.getRed() + " " + bestFG.getGreen() + " " + bestFG.getBlue());
                 output[y][x] = ColorLib.get24bitColorBackgroundString(bestBG) + ColorLib.get24bitColorForegroundString(bestFG) + bestCharacter;
             }
         }
