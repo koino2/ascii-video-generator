@@ -7,9 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ImageComparison {
+    public static int comparisonScaleReduction = 10;
+
     public static float compare(BufferedImage imgA, BufferedImage imgB){
-        BufferedImage resizedA = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
-        BufferedImage resizedB = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+        int avgSize = (imgA.getWidth() + imgB.getWidth()) / 2;
+
+        BufferedImage resizedA = new BufferedImage(avgSize/comparisonScaleReduction, avgSize/comparisonScaleReduction, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage resizedB = new BufferedImage(avgSize/comparisonScaleReduction, avgSize/comparisonScaleReduction, BufferedImage.TYPE_INT_ARGB);
 
         Graphics aGraphics = resizedA.getGraphics();
         aGraphics.drawImage(imgA, 0, 0, resizedA.getWidth(), resizedA.getHeight(), null);
